@@ -2,21 +2,24 @@
 :root{color-scheme:light dark;--fundo:light-dark(#fff,#15150f);--tinta:light-dark(#161610,#f3f1e4);--suave:light-dark(#5b5a4e,#b4b19c);--fio:light-dark(#d9d7c8,#3b3a2d);
 --capa:light-dark(#ffd200,#211f0c);--na-capa:light-dark(#161610,#ffe15a);--terra:light-dark(#b58f00,#6d5f14);--pino:light-dark(#161610,#ffd200);--no-pino:light-dark(#ffd200,#161610);--link:light-dark(#0a3fb4,#9dbcff);--claro:light-dark(#fff3b8,#332f12)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.6 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;overflow-x:clip}
 a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 h1,h2,h3{line-height:1.15;letter-spacing:-.015em;text-wrap:balance;margin:0}
 .capa,main,.rodape{padding-inline:max(5vw,18px,(100vw - 1180px)/2)}
 .capa{background:var(--capa);color:var(--na-capa);padding-block:18px 34px;position:relative}
-.topo{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:baseline}
+.topo{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:baseline;padding-inline-end:290px}
 .topo a{color:inherit;text-decoration:none}
 .nome{font-weight:700;font-size:17px;line-height:1.3;padding-block:8px;margin-inline-end:auto}
 .menu,.linguas{display:flex;gap:2px;font-size:15px}
-.menu a,.linguas a{padding:10px;white-space:nowrap}
+.menu a{padding:10px;white-space:nowrap}
 .menu a:hover,.linguas a:hover,.nome:hover{text-decoration:underline}
-.menu a[aria-current],.linguas a[aria-current]{font-weight:700;background:linear-gradient(currentColor,currentColor) bottom/100% 3px no-repeat}
-.linguas{margin-inline-end:-10px}
+.menu a[aria-current]{font-weight:700;background:linear-gradient(currentColor,currentColor) bottom/100% 3px no-repeat}
+/* Os idiomas ficam sempre à vista, no alto à direita, enquanto a página rola */
+.linguas{position:fixed;z-index:5;top:12px;right:max(5vw,18px,(100vw - 1180px)/2);padding:2px;border:1px solid var(--na-capa);border-radius:24px;background:var(--capa);color:var(--na-capa)}
+.linguas a{display:grid;place-items:center;min-width:44px;min-height:40px;padding:0 13px;border-radius:20px;white-space:nowrap}
+.linguas a[aria-current]{font-weight:700;background:var(--pino);color:var(--no-pino)}
 .curto{display:none}
 .capa{display:grid}
 .abre{margin-top:clamp(20px,4vw,44px);max-width:32em}
@@ -30,6 +33,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.015em;text-wrap:balance;margin:0}
 .mundo path{stroke-width:7}
 .terra{stroke:var(--terra)}.aceso{stroke:var(--na-capa)}
 .pino{position:absolute;left:var(--x);top:var(--y);display:flex;gap:3px;transform:translate(-14px,-50%);white-space:nowrap;align-items:center}
+@media(min-width:641px){.pino.fora{display:none}}
 .pino a,.solta a{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:var(--pino);color:var(--no-pino);font-weight:700;font-size:15px;line-height:1;text-decoration:none;box-shadow:0 0 0 2px var(--capa)}
 .pino a:hover,.solta a:hover,.pino a.vivo,.solta a.vivo{background:var(--link);color:var(--fundo)}
 .lugar{position:absolute;bottom:calc(100% + 4px);left:0;font-size:14px;font-weight:700;line-height:1.1;text-shadow:0 0 4px var(--capa),0 0 4px var(--capa),0 0 4px var(--capa)}
@@ -135,6 +139,7 @@ article:target .numero{background:var(--capa);color:var(--na-capa);place-self:st
  .mundo{margin-inline:-10px}
  .mundo path{stroke-width:8}
  .pino{left:var(--xp);top:var(--yp);transform:translate(-11px,-50%);gap:2px}
+ .pino.fora-p{display:none}
  .pino a,.solta a{min-width:23px;height:23px;padding:0 4px;font-size:13px}
  .lugar,.abaixo .lugar{font-size:13px;top:auto;bottom:calc(100% + 2px)}
  .mudo .lugar{display:block}
@@ -144,7 +149,9 @@ article:target .numero{background:var(--capa);color:var(--na-capa);place-self:st
  .marca .selo{margin-top:10px}
 }
 @media(max-width:820px){
- .nome{flex:1 1 0}
+ .topo{padding-inline-end:0}
+ .nome{flex:1 1 0;margin-inline-end:158px}
+ .linguas a{padding:0 8px}
  .menu{order:3;flex:1 0 100%;margin-inline-start:-10px}
  .longo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .curto{display:inline}
