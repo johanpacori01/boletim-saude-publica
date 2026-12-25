@@ -72,7 +72,7 @@
   if (passos && data) fetch(raiz + 'dados/edicoes.json').then(r => (r.ok ? r.json() : [])).then(lista => {
     const seguinte = lista.filter(d => d > data).sort()[0]; if (!seguinte) return;
     const a = document.createElement('a'), lingua = document.documentElement.lang; a.rel = 'next'; a.href = raiz + lingua.slice(0, 2) + '/' + seguinte + '/';
-    a.textContent = passos.dataset.seguinte + ': ' + new Intl.DateTimeFormat(lingua, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(seguinte + 'T12:00:00Z')); passos.append(a);
+    a.textContent = passos.dataset.seguinte + ': ' + new Intl.DateTimeFormat(lingua, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(seguinte.slice(0, 10) + 'T12:00:00Z')); passos.append(a);
   }).catch(() => {});
 
   const dia = um('form.dia');

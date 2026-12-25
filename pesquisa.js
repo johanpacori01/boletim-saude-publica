@@ -4,7 +4,7 @@
   const um = s => document.querySelector(s), D = JSON.parse(um('#dados').textContent), B = D.textos, lingua = document.documentElement.lang, l = lingua.slice(0, 2);
   const f = um('.busca'), lista = um('.resultados'), conta = um('.conta'), mais = um('.continuar button'), C = f.elements, CAMPOS = ['q', 'tema', 'pais', 'tipo', 'origem', 'de', 'ate'], POR_VEZ = 20;
   const normal = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const dataLonga = d => new Intl.DateTimeFormat(lingua, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
+  const dataLonga = d => new Intl.DateTimeFormat(lingua, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.slice(0, 10) + 'T12:00:00Z')) + (d.length > 10 ? ' (' + d.slice(11) + ')' : ''); // outra edição do mesmo dia
   const no = (nome, classe, texto) => { const e = document.createElement(nome); if (classe) e.className = classe; if (texto !== undefined) e.textContent = texto; return e; };
   let noticias = [], mostrar = POR_VEZ, falhou = false; const lidos = new Set();
 
@@ -21,7 +21,7 @@
   };
   // Palavras soltas precisam aparecer todas; o que estiver entre aspas precisa aparecer junto
   const termos = q => [...normal(q).matchAll(/"([^"]+)"|([^\s"]+)/g)].map(m => (m[1] || m[2]).trim()).filter(Boolean);
-  const serve = n => { const v = k => C[k].value; return (!v('tema') || n.c === v('tema')) && (!v('pais') || n.l.includes(v('pais'))) && (!v('tipo') || n.k === v('tipo')) && (!v('origem') || n.i === v('origem')) && (!v('de') || n.e >= v('de')) && (!v('ate') || n.e <= v('ate')) && termos(v('q')).every(t => n.busca.includes(t)); };
+  const serve = n => { const v = k => C[k].value; return (!v('tema') || n.c === v('tema')) && (!v('pais') || n.l.includes(v('pais'))) && (!v('tipo') || n.k === v('tipo')) && (!v('origem') || n.i === v('origem')) && (!v('de') || n.e.slice(0, 10) >= v('de')) && (!v('ate') || n.e.slice(0, 10) <= v('ate')) && termos(v('q')).every(t => n.busca.includes(t)); };
 
   const selo = tema => { const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use'); s.setAttribute('class', 'selo'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#s-' + tema); s.append(u); return s; };
   const cartao = n => {
