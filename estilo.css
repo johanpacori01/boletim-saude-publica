@@ -62,6 +62,12 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.015em;text-wrap:balance;margin:0}
 [hidden]{display:none!important}
 .grupo{padding-top:clamp(34px,5vw,60px)}
 .grupo>h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.02em}
+.mais{padding-top:clamp(34px,5vw,60px)}
+.mais h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.02em}
+.mais ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--fio)}
+.mais li{padding:12px 0;border-bottom:1px solid var(--fio);line-height:1.4}
+.mais a{display:inline-block;padding:4px 0;font-weight:700}
+.mais span{display:block;font-size:15px;color:var(--suave)}
 .falta{margin:10px 0 0;color:var(--suave);max-width:60ch}
 article{display:grid;grid-template-columns:clamp(64px,7vw,88px) minmax(0,1fr);column-gap:clamp(18px,2.6vw,36px);padding-block:clamp(24px,3vw,36px);border-bottom:1px solid var(--fio)}
 .numero{margin:0;font-size:clamp(28px,4vw,46px);font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}

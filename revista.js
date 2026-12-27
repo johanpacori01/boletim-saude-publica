@@ -13,7 +13,7 @@
 
   // Troca de idioma: guarda a notícia que está na tela e o filtro escolhido. A página do outro idioma abre no mesmo ponto, para comparar as frases.
   // As três páginas têm as mesmas partes, na mesma ordem: basta anotar qual parte está a 40% da altura da tela e quanto dela já passou.
-  const PARTES = ['article h3', 'article .resumo', 'article .fonte', 'article .ficha', 'article', '.manchetes li', '.historico li', '.grupo > h2', '.filtro', '.mapa', '.abre', '.rodape'], linha = () => innerHeight * 0.4;
+  const PARTES = ['article h3', 'article .resumo', 'article .fonte', 'article .ficha', 'article', '.manchetes li', '.mais li', '.historico li', '.grupo > h2', '.filtro', '.mapa', '.abre', '.rodape'], linha = () => innerHeight * 0.4;
   let voltarFiltro = () => {}, filtroAtual = () => ({});
   const lembrarPonto = a => {
     const y = linha(), ponto = { para: new URL(a.href).pathname, quando: Date.now(), foco: a.matches(':focus-visible'), ...filtroAtual() };
@@ -48,6 +48,7 @@
       for (const b of botoes) b.setAttribute('aria-pressed', String(b.dataset.filtro === tema));
       for (const a of artigos) a.hidden = Boolean(tema && a.dataset.tema !== tema) || Boolean(lugar.value && !a.dataset.lugares.split('|').includes(lugar.value));
       for (const g of todos('.grupo')) g.hidden = ligado && !g.querySelector('article:not([hidden])');
+      for (const m of todos('.mais')) m.hidden = ligado; // estas manchetes não têm tema nem país
       vazio.hidden = artigos.some(a => !a.hidden);
     };
     filtro.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tema = b.dataset.filtro; aplicar(); } });
