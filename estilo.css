@@ -33,7 +33,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.015em;text-wrap:balance;margin:0}
 .mundo path{stroke-width:7}
 .terra{stroke:var(--terra)}.aceso{stroke:var(--na-capa)}
 .pino{position:absolute;left:var(--x);top:var(--y);display:flex;gap:3px;transform:translate(-14px,-50%);white-space:nowrap;align-items:center}
-@media(min-width:641px){.pino.fora{display:none}}
+@media(min-width:641px){.pino.fora,.mapa .so-celular{display:none}}
 .pino a,.solta a{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:var(--pino);color:var(--no-pino);font-weight:700;font-size:15px;line-height:1;text-decoration:none;box-shadow:0 0 0 2px var(--capa)}
 .pino a:hover,.solta a:hover,.pino a.vivo,.solta a.vivo{background:var(--link);color:var(--fundo)}
 .lugar{position:absolute;bottom:calc(100% + 4px);left:0;font-size:14px;font-weight:700;line-height:1.1;text-shadow:0 0 4px var(--capa),0 0 4px var(--capa),0 0 4px var(--capa)}
@@ -146,7 +146,7 @@ article:target .numero{background:var(--capa);color:var(--na-capa);place-self:st
  .mundo{margin-inline:-10px}
  .mundo path{stroke-width:8}
  .pino{left:var(--xp);top:var(--yp);transform:translate(-11px,-50%);gap:2px}
- .pino.fora-p{display:none}
+ .pino.fora-p,.mapa .so-computador{display:none}
  .pino a,.solta a{min-width:23px;height:23px;padding:0 4px;font-size:13px}
  .lugar,.abaixo .lugar{font-size:13px;top:auto;bottom:calc(100% + 2px)}
  .mudo .lugar{display:block}
